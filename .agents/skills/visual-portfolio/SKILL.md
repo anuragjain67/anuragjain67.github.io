@@ -102,8 +102,11 @@ instructions are in `docs/writing-and-analytics.md`.
 The Learning tab (`/learn/`) holds simple visual summaries of videos, talks and
 articles the user shares. When the user gives a link, add one entry:
 
-1. Fetch the source (video transcript, title, channel). If the host is blocked,
-   say so and ask the user to allow it or paste the transcript. Never write a
+1. For YouTube, read `_learnings/inbox/<video-id>.txt` (title, channel,
+   description, transcript), which the user creates by running
+   `tools/fetch_transcript.sh <url>` on their own computer; cloud sessions are
+   blocked by YouTube's bot check. If the file is missing, ask them to run it.
+   For other sites, fetch directly; if blocked, ask for pasted text. Never write a
    summary of material you could not read.
 2. Create `_learnings/YYYY-MM-DD-short-name.md` with front matter: `layout:
    learning`, `title`, `date`, `source_url`, `source_platform`, `tags`, and a
