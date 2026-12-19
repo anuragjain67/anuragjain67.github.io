@@ -97,6 +97,28 @@ credentials in the repository. Distinguish integration tests and collector
 acceptance from events verified in the property's Realtime report. Detailed
 instructions are in `docs/writing-and-analytics.md`.
 
+## Learning from the web
+
+The Learning tab (`/learn/`) holds simple visual summaries of videos, talks and
+articles the user shares. When the user gives a link, add one entry:
+
+1. Fetch the source (video transcript, title, channel). If the host is blocked,
+   say so and ask the user to allow it or paste the transcript. Never write a
+   summary of material you could not read.
+2. Create `_learnings/YYYY-MM-DD-short-name.md` with front matter: `layout:
+   learning`, `title`, `date`, `source_url`, `source_platform`, `tags`, and a
+   one-sentence `summary` for the list page.
+3. Write for a beginner: a one-line "big idea", then 3-6 short sections, each
+   with a simple inline SVG or HTML/CSS diagram plus a plain-text caption.
+   Finish with "Key takeaways" (3-5 bullets). Reuse site colors and fonts;
+   no new dependencies. Diagrams need text equivalents and must not overflow
+   on mobile. Content must be readable without JavaScript.
+4. Credit the original source with a link, and state it is the user's own
+   simplified summary. Paraphrase; do not copy transcripts.
+5. Build, screenshot `/learn/` and the entry over HTTP (not `file://`, which
+   breaks absolute asset paths), check desktop and mobile, then commit and
+   push to the working branch.
+
 ## Build and verification
 
 The repository's supported workflow is Bundler and Jekyll. In the prepared cloud
