@@ -1,0 +1,152 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trending AI skills — A living visual guide</title>
+<meta name="description" content="A living, visual guide to trending AI agent skills: workflow packs, official skills, directories, guidelines and courses.">
+<meta name="claude:search" content="A living visual guide to trending AI agent skills for Claude Code: colored cards for gstack, ECC, Superpowers, Understand-Anything, skills.sh, Karpathy CLAUDE.md and AI skill courses, with a category map, filter chips and a how-to-pick table.">
+<style>
+:root{--ink:#1f2430;--mute:#566074;--bg:#f7f5ef;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:32px 20px 60px}
+a{color:inherit}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 8px}
+h2{font-size:22px;margin:36px 0 12px}
+.sub{color:var(--mute);margin:0 0 8px}
+.upd{display:inline-block;font-size:13px;color:var(--mute);background:#fff;border:1px solid #e8e4d8;border-radius:999px;padding:3px 12px;margin-bottom:26px}
+.big{background:var(--card);border-radius:18px;padding:20px 22px;border:1px solid #e8e4d8}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mcol{border:1px solid color-mix(in srgb,var(--c) 40%,white);background:color-mix(in srgb,var(--c) 7%,white);border-radius:14px;padding:12px 14px;min-width:0}
+.mcol h3{margin:0;font-size:15px;color:var(--c);display:flex;justify-content:space-between;gap:8px}
+.mcol h3 span{background:var(--c);color:#fff;border-radius:999px;font-size:12px;padding:0 8px;line-height:20px}
+.mcol p{margin:2px 0 8px;font-size:13px;color:var(--mute)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips a{font-size:13px;text-decoration:none;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--c) 45%,white);overflow-wrap:anywhere}
+.mchips a:hover,.mchips a:focus-visible{background:var(--c);color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:inherit;font-size:14px;cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#1f2430) 50%,white);background:#fff;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--c,#1f2430);color:#fff;border-color:var(--c,#1f2430)}
+.filters,.js-only{display:none}
+.js .filters{display:flex}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #e8e4d8;border-top:6px solid var(--c);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;min-width:0;scroll-margin-top:16px}
+.card[hidden]{display:none}
+.badge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.card h3{margin:0 0 4px;font-size:19px;overflow-wrap:anywhere}
+.what{margin:0 0 8px}
+.by{font-size:13px;color:var(--mute);margin:0 0 10px}
+.card h4{margin:10px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.card ul{margin:0;padding-left:18px;font-size:14px}
+.card li{margin:3px 0}
+code,.try{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.try{display:block;font-size:12.5px;background:#1f2430;color:#f3f4f6;border-radius:8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tn{font-size:13px;color:var(--mute);margin:6px 0 0}
+.for{font-size:14px;margin:10px 0 0}
+.note{font-size:13px;font-style:italic;color:#7a3a00;background:#fff7ed;border-radius:8px;padding:6px 10px;margin:10px 0 0}
+.foot{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.btn{text-decoration:none;font-weight:600;font-size:14px;color:#fff;background:var(--c);padding:6px 14px;border-radius:999px}
+.btn:hover{filter:brightness(.9)}
+:focus-visible{outline:3px solid #1f2430;outline-offset:2px}
+.stars{font-size:12px;color:var(--mute)}
+.pick{display:grid;grid-template-columns:1fr 24px 1fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eee9da}
+.pick:first-child{border-top:0}
+.pick .w{font-weight:600}
+.pick .ar{color:var(--mute);text-align:center}
+.pick a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--c)}
+.pick small{display:block;color:var(--mute);font-size:13px}
+.empty{color:var(--mute)}
+.end{background:#1f2430;color:#fff;border-radius:18px;padding:18px 22px;margin-top:32px;font-size:14px}
+.end p{margin:4px 0}
+@media(max-width:560px){.pick{grid-template-columns:1fr}.pick .ar{display:none}.grid{grid-template-columns:1fr}}
+</style>
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+{% assign d = site.data.ai_skills %}
+<div class="wrap">
+  <p style="margin:0 0 14px;font-size:14px"><a href="/learning/" style="color:#566074">&larr; Learning</a></p>
+  <h1>Trending AI skills</h1>
+  <p class="sub">Skill packs, directories, guidelines and courses for Claude Code and other coding agents. A living page: new entries get added as I find them.</p>
+  <span class="upd">Last updated {{ d.updated | date: "%-d %b %Y" }} · {{ d.items.size }} entries</span>
+
+  <h2 style="margin-top:0">The map</h2>
+  <div class="map">
+  {% for c in d.categories %}
+    {% assign in_cat = d.items | where: "category", c.id %}
+    {% if in_cat.size > 0 %}
+    <div class="mcol" style="--c:{{ c.color }}">
+      <h3>{{ c.label }} <span>{{ in_cat.size }}</span></h3>
+      <p>{{ c.blurb }}</p>
+      <div class="mchips">
+      {% for i in in_cat %}<a href="#{{ i.name | slugify }}">{{ i.name }}</a>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  {% endfor %}
+  </div>
+
+  <h2>All entries</h2>
+  <div class="filters" role="group" aria-label="Filter by category">
+    <button type="button" data-cat="all" aria-pressed="true">All</button>
+    {% for c in d.categories %}<button type="button" data-cat="{{ c.id }}" aria-pressed="false" style="--c:{{ c.color }}">{{ c.label }}</button>{% endfor %}
+  </div>
+  <div class="grid" id="grid">
+  {% for i in d.items %}
+    {% assign c = d.categories | where: "id", i.category | first %}
+    <article class="card" id="{{ i.name | slugify }}" data-cat="{{ i.category }}" style="--c:{{ c.color }}">
+      <span class="badge">{{ c.label }}</span>
+      <h3>{{ i.name }}</h3>
+      <p class="what">{{ i.what }}</p>
+      <p class="by">By {{ i.by }}</p>
+      <h4>What you get</h4>
+      <ul>{% for g in i.gets %}<li>{{ g }}</li>{% endfor %}</ul>
+      <h4>Try it</h4>
+      {% if i.try %}<code class="try">{{ i.try }}</code>{% endif %}
+      {% if i.try_note %}<p class="tn">{{ i.try_note }}</p>{% endif %}
+      <p class="for"><b>For:</b> {{ i.for }}</p>
+      {% if i.note %}<p class="note">{{ i.note }}</p>{% endif %}
+      <div class="foot">
+        <a class="btn" href="{{ i.url }}" target="_blank" rel="noopener">{{ i.link_label | default: "Open repo" }} <span aria-hidden="true">&rarr;</span></a>
+        {% if i.stars %}<span class="stars">&#9733; {{ i.stars | divided_by: 1000.0 | round: 1 }}k stars, as of {{ d.stars_asof | date: "%-d %b %Y" }}</span>{% endif %}
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="empty" id="empty" hidden>No entries in this category yet.</p>
+
+  <h2>How to pick</h2>
+  <div class="big">
+  {% for p in d.picks %}
+    {% assign t = d.items | where: "name", p.try | first %}
+    {% assign tc = d.categories | where: "id", t.category | first %}
+    <div class="pick" style="--c:{{ tc.color }}">
+      <div class="w">{{ p.want }}</div>
+      <div class="ar" aria-hidden="true">&rarr;</div>
+      <div><a href="#{{ p.try | slugify }}">{{ p.try }}</a><small>{{ p.why }}</small></div>
+    </div>
+  {% endfor %}
+  </div>
+
+  <div class="end">
+    <p><b>How this page is made.</b> Every entry comes from its README or official site, read on the date above. Star counts are from the GitHub API on that date. Claims marked "README figures" are the project's own and not independently checked.</p>
+    <p>I have not run all of these. Treat them as leads, and read a skill's files before installing it.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.card'),empty=document.getElementById('empty');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var cat=b.getAttribute('data-cat'),n=0;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    cards.forEach(function(c){var show=cat==='all'||c.getAttribute('data-cat')===cat;c.hidden=!show;if(show)n++});
+    empty.hidden=n>0;
+  })});
+  var h=location.hash.slice(1),t=h&&document.getElementById(h);if(t)t.scrollIntoView();
+})();
+</script>
+</body>
+</html>

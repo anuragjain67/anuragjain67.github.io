@@ -1,0 +1,251 @@
+# Data for /learning/ai-skills/ (the living "Trending AI skills" page).
+# To add an entry: append one block under `items:` below. The page, the map and the
+# filter chips are all rendered from this file, nothing else needs editing.
+# Only write facts you checked (README, official site, gh api). If you could not verify
+# something, say so in `note` or leave the field out.
+#
+# Top-level fields
+#   updated      "Last updated" date shown in the hero (YYYY-MM-DD, quoted)
+#   stars_asof   date the star counts were fetched (YYYY-MM-DD, quoted)
+#   picks        list of {want, try, why} for the "How to pick" section; `try` must be an item name.
+#   categories   list of {id, label, color, blurb}. `id` is referenced by items.
+#
+# Fields per item
+#   name       required. Display name.
+#   category   required. One of the category ids above.
+#   url        required. Main link (repo, site or course page).
+#   what       required. One-line "what it is".
+#   by         required. Who made it (as stated by the source).
+#   gets       required. List of short strings: what you actually get (counts only if stated).
+#   try        optional. Exact command shown in the README or site (shown in a code box).
+#   try_note   optional. Plain text shown under the command (requirements, caveats).
+#   for        required. One line: who it is for.
+#   stars      optional. Integer GitHub stars, fetched with `gh api`. Shown "as of stars_asof".
+#   link_label optional. Text of the link button (default "Open").
+#   note       optional. Caveat or "not verified" remark, shown in italics.
+#   added      required. Date the entry was added (YYYY-MM-DD, quoted).
+
+updated: "2026-12-19"
+stars_asof: "2026-12-19"
+
+categories:
+  - id: workflow
+    label: Workflow packs
+    color: "#7c3aed"
+    blurb: Bundles of skills and commands that give your agent a whole way of working.
+  - id: official
+    label: Official skills
+    color: "#2563eb"
+    blurb: Skills published by the model vendor.
+  - id: understand
+    label: Codebase understanding
+    color: "#0d9488"
+    blurb: Skills that help you read and explore code.
+  - id: guidelines
+    label: Guidelines
+    color: "#d97706"
+    blurb: A single instruction file that changes how the agent behaves.
+  - id: directories
+    label: Directories and lists
+    color: "#db2777"
+    blurb: Places to find and install other people's skills.
+  - id: courses
+    label: Courses and certificates
+    color: "#475569"
+    blurb: Structured learning, some with a certificate.
+
+picks:
+  - want: I want my agent to plan, write tests and review before it codes
+    try: Superpowers
+    why: Its skills cover brainstorming, planning, test-driven development and subagent review.
+  - want: I want review, browser QA and a PR step around agent-written code
+    try: gstack
+    why: Its Core-10 includes /review, /qa and /gstack-ship, and it publishes its own evals.
+  - want: I just joined a big codebase and need a map
+    try: Understand-Anything
+    why: It builds an interactive graph with guided tours and search.
+  - want: My agent over-engineers and edits things I did not ask for
+    try: Karpathy-inspired CLAUDE.md
+    why: One file with four principles aimed at exactly those habits.
+  - want: I want to write my own skill
+    try: anthropics/skills
+    why: It ships the spec, a template and real examples such as skill-creator.
+  - want: I want to find skills other people use
+    try: skills.sh
+    why: A leaderboard plus an npx CLI to install from any GitHub repo.
+  - want: I prefer a structured course
+    try: Agent Skills with Anthropic (DeepLearning.AI)
+    why: A beginner course of about 2h 19m that ends with using skills in Claude Code.
+
+items:
+  - name: gstack
+    category: workflow
+    url: https://github.com/garrytan/gstack
+    what: Slash-command roles for coding agents that review, test in a browser and open PRs that carry their own evidence.
+    by: Garry Tan (President and CEO of Y Combinator, per the README)
+    gets:
+      - "Core-10 skills installed by default, including /office-hours, /review, /qa and /gstack-ship"
+      - "67 shipped top-level skills in total, extra ones as opt-in packs"
+      - "A destructive-command guard and public evals (self-reported by the project)"
+    try: /plugin marketplace add garrytan/gstack
+    try_note: "Then /plugin install gstack@gstack and run /gstack:gstack-setup. Needs Git and Bun."
+    for: Developers who want review, QA and shipping steps around agent-written code.
+    stars: 144916
+    added: "2026-12-19"
+
+  - name: ECC
+    category: workflow
+    url: https://github.com/affaan-m/ECC
+    what: A harness system of agents, skills, memory and security scanning for Claude Code, Codex, Cursor and others.
+    by: affaan-m
+    gets:
+      - "72 agents, 329 skills and 99 command shims (README figures)"
+      - "Hooks, rules, memory, continuous learning and AgentShield security scanning"
+    try: /plugin install ecc@ecc
+    try_note: "First run /plugin marketplace add https://github.com/affaan-m/ECC. The README says install once, do not stack install methods."
+    for: People who want one large, opinionated setup across several coding agents.
+    stars: 324828
+    note: The README warns to install only from its official channels.
+    added: "2026-12-19"
+
+  - name: Superpowers
+    category: workflow
+    url: https://github.com/obra/superpowers
+    what: A software development method for coding agents built from composable skills that trigger automatically.
+    by: obra
+    gets:
+      - "15 skills in the repo, including brainstorming, writing-plans, test-driven-development, systematic-debugging and subagent-driven-development"
+      - "Install guides for Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI and more"
+    try: /plugin install superpowers@claude-plugins-official
+    try_note: Listed in Anthropic's official plugin marketplace according to the README.
+    for: Developers who want a plan, test, review loop without writing their own skills.
+    stars: 340608
+    added: "2026-12-19"
+
+  - name: anthropics/skills
+    category: official
+    url: https://github.com/anthropics/skills
+    what: Anthropic's public repository of Agent Skills, plus the spec and a template for making your own.
+    by: Anthropic
+    gets:
+      - "19 skill folders, e.g. docx, pdf, pptx, xlsx, frontend-design, mcp-builder, skill-creator, webapp-testing"
+      - "The Agent Skills spec and a template skill"
+    try: /plugin marketplace add anthropics/skills
+    try_note: "Then /plugin install document-skills@anthropic-agent-skills or example-skills@anthropic-agent-skills. The README says the skills are for demonstration, and behavior in Claude may differ."
+    for: Anyone learning what a good SKILL.md looks like, or needing document skills.
+    stars: 209645
+    added: "2026-12-19"
+
+  - name: Understand-Anything
+    category: understand
+    url: https://github.com/KnowifyLab/Understand-Anything
+    what: A plugin that turns a codebase, wiki or docs into an interactive knowledge graph you can explore and ask questions about.
+    by: KnowifyLab (the repo moved there from Lum1104)
+    gets:
+      - "Structural and business-domain graph views with guided tours and fuzzy search"
+      - "Diff impact analysis and a /understand-knowledge command for Karpathy-pattern wikis"
+      - "A paid cloud option for sharing graphs (plans from $5/month, per the README)"
+    try: /plugin marketplace add KnowifyLab/Understand-Anything
+    try_note: "Then /plugin install understand-anything. One-line installers exist for Codex, Gemini CLI, Cursor and others."
+    for: Anyone joining a big codebase who wants a map before reading code.
+    stars: 96993
+    added: "2026-12-19"
+
+  - name: Karpathy-inspired CLAUDE.md
+    category: guidelines
+    url: https://github.com/multica-ai/andrej-karpathy-skills
+    what: One CLAUDE.md with four principles (think before coding, simplicity first, surgical changes, goal-driven execution) derived from Andrej Karpathy's post on LLM coding pitfalls.
+    by: Community project (owner multica-ai). Derived from Karpathy's observations, not written by him.
+    gets:
+      - "A single CLAUDE.md file, also packaged as a Claude Code plugin"
+    try: /plugin marketplace add forrestchang/andrej-karpathy-skills
+    try_note: "Then /plugin install andrej-karpathy-skills@karpathy-skills. The README also shows curl commands to copy just the CLAUDE.md. The README still uses the old forrestchang name."
+    for: Anyone who wants less over-engineering and fewer drive-by edits from the agent.
+    stars: 241964
+    link_label: Open repo
+    note: "I read this as the \"Karpathy Claude skill\" because it is the repo that matches that name; I did not find an official skill from Karpathy himself."
+    added: "2026-12-19"
+
+  - name: skills.sh
+    category: directories
+    url: https://skills.sh
+    what: A directory and leaderboard of agent skills with a CLI to install them.
+    by: Vercel (the site says "Made with care by Vercel"; CLI source is vercel-labs/skills)
+    gets:
+      - "Leaderboard filters: All Time, Trending (24h), Hot"
+      - "Browse by official skills, packs, topics and security audits"
+      - "A CLI that works with Claude Code, Cursor, Codex, Copilot, Gemini and more"
+    try: npx skills add vercel-labs/agent-skills
+    try_note: "Example from the CLI README. Search with npx skills find. The site shows install counts, but I could not reconcile them, so none are quoted here."
+    for: People who want to browse what is popular and install skills from any GitHub repo.
+    stars: 44227
+    note: Stars are for the CLI repo vercel-labs/skills.
+    added: "2026-12-19"
+
+  - name: awesome-claude-skills (Composio)
+    category: directories
+    url: https://github.com/ComposioHQ/awesome-claude-skills
+    what: A large curated list of Claude skills and plugins that also works with other coding agents.
+    by: ComposioHQ
+    gets:
+      - "A list that claims 1000+ skills and plugins (README claim, not counted by me)"
+      - "A connect-apps plugin that uses Composio to reach 1000+ apps"
+    try_note: Browse the README. The list promotes Composio's own products too.
+    for: Browsers who want a long shopping list of skills by use case.
+    stars: 81879
+    added: "2026-12-19"
+
+  - name: VoltAgent awesome agent skills
+    category: directories
+    url: https://github.com/VoltAgent/claude-code-skills
+    what: A hand-picked collection of agent skills from official dev teams and the community.
+    by: VoltAgent
+    gets:
+      - "Skills grouped by publisher (Claude, VoltAgent, SerpApi, Crawlbase and more)"
+      - "Compatibility notes for Claude Code, Codex, Cursor, Copilot, Gemini CLI and others"
+    try_note: Browse the README. The repo description claims 1000+ skills (not counted by me).
+    for: People who prefer a curated list over a leaderboard.
+    stars: 38226
+    added: "2026-12-19"
+
+  - name: Agent Skills with Anthropic (DeepLearning.AI)
+    category: courses
+    url: https://www.deeplearning.ai/short-courses/agent-skills-with-anthropic/
+    what: A beginner short course on building and using Agent Skills, built with Anthropic.
+    by: DeepLearning.AI with Anthropic, taught by Elie Schoppik (Head of Technical Education at Anthropic)
+    gets:
+      - "10 video lessons, about 2h 19m, plus a graded quiz"
+      - "Covers SKILL.md structure, skills vs tools, MCP and subagents, and using skills with the Claude API, Claude Code and the Agent SDK"
+      - "An accomplishment you can add to a resume, which needs a DeepLearning.AI PRO membership"
+    try_note: The page shows an Enroll Now button and states no price.
+    for: Beginners who want a guided path from "what is a skill" to using it in Claude Code.
+    link_label: Open course
+    added: "2026-12-19"
+
+  - name: Anthropic Developer Toolkit (Coursera)
+    category: courses
+    url: https://www.coursera.org/professional-certificates/anthropic-developer-toolkit
+    what: A four-course professional certificate on the Claude API, deployment, agents and security.
+    by: Coursera (page lists instructors as industry professionals). Not described as an Anthropic credential.
+    gets:
+      - "4 courses of 11 to 12 hours each: Claude API and Prompt Strategies, Development and Deployment, Agents and Protocol Integration, Security and Quality Assurance"
+      - "A shareable Coursera certificate"
+    try_note: "Intermediate level. Needs a Claude API account with pay-as-you-go billing, and course 2 needs claude.ai Pro or higher plus a Google Cloud account."
+    for: Developers with about a year of programming who want a certificate.
+    note: It teaches the Claude developer stack. I did not verify that it covers Agent Skills specifically.
+    link_label: Open program
+    added: "2026-12-19"
+
+  - name: Anthropic Academy
+    category: courses
+    url: https://academy.claude.com/
+    what: Anthropic's own free course catalog.
+    by: Anthropic
+    gets:
+      - "Three free courses listed: AI Fluency (about 4 hours), AI capabilities and limitations (about 3.5 hours), Building effective human-agent teams (beta, 45 minutes)"
+      - "Skilljar certificate records exist for \"Claude Code in Action\" and \"Introduction to agent skills\" from Anthropic Education"
+    try_note: "The Academy page does not say whether certificates are issued, and it did not list the two Claude Code courses. I could not open their course pages (403), so check there for requirements."
+    for: Anyone who wants free, vendor-made learning material first.
+    link_label: Open Academy
+    note: Certificate details and the two Skilljar courses are only partly verified.
+    added: "2026-12-19"
