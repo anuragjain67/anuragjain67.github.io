@@ -38,15 +38,27 @@ li{margin:4px 0}
 .arrow{text-align:center;color:var(--mute);font-size:13px;margin:-4px 0 12px}
 .end{background:#1f2430;color:#fff;border-radius:18px;padding:22px;margin-top:28px;text-align:center}
 .end p{margin:6px 0}
-.src{color:var(--mute);font-size:13px;margin-top:22px;text-align:center}
-@media(max-width:560px){.step{grid-template-columns:1fr}.tag{flex-direction:row;gap:10px}.tag svg{margin:0}.three{grid-template-columns:1fr}}
+.video{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid #e8e4d8;border-radius:18px;padding:12px;margin-bottom:22px;text-decoration:none;color:inherit}
+.video .thumb{position:relative;flex:0 0 220px;border-radius:12px;overflow:hidden;line-height:0}
+.video img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.video .play{position:absolute;inset:0;margin:auto;width:48px;height:34px;background:#ff0033;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.video .play:after{content:"";border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.video small{display:block;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.video b{display:block;font-size:16px;margin:2px 0}
+.video span.by{color:var(--mute);font-size:14px}
+@media(max-width:560px){.video{flex-direction:column;align-items:stretch}.video .thumb{flex:none}.step{grid-template-columns:1fr}.tag{flex-direction:row;gap:10px}.tag svg{margin:0}.three{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <p style="margin:0 0 14px;font-size:14px"><a href="/learning/" style="color:#667085">&larr; Learning</a></p>
   <h1>Plan your year in 5 zooms</h1>
-  <p class="sub">Visual summary of “18 Minutes To Plan Your Entire 2027” by Sandeep Swadia</p>
+  <p class="sub">A simple visual summary of the video below.</p>
+
+  <a class="video" href="https://www.youtube.com/watch?v=pHnTFbcfPTg" target="_blank" rel="noopener">
+    <span class="thumb"><img src="https://i.ytimg.com/vi/pHnTFbcfPTg/hqdefault.jpg" alt="Video thumbnail: 18 Minutes To Plan Your Entire 2027" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+    <span><small>Source video · YouTube</small><b>18 Minutes To Plan Your Entire 2027</b><span class="by">Sandeep Swadia · 18 min · summarized from the transcript</span></span>
+  </a>
 
   <div class="big">
     <b>The big idea:</b> goals fail because they aren’t connected to habits. A wish list isn’t a plan.
@@ -182,7 +194,6 @@ li{margin:4px 0}
     <p style="font-size:18px;font-weight:700">You overestimate one year and underestimate ten.</p>
     <p style="opacity:.8">His closing exercise: age a photo of yourself by 10–15 years with an AI tool. That person is counting on what you do today.</p>
   </div>
-  <p class="src">Source: youtube.com/watch?v=pHnTFbcfPTg · summarized from the video transcript</p>
 </div>
 </body>
 </html>
