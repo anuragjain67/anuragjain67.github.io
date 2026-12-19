@@ -1,0 +1,202 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Claude Code with Boris Cherny — Visual Summary</title>
+<meta name="claude:search" content="A simple one-page visual summary of a podcast interview with Boris Cherny, creator of Claude Code: how it started, parallel agent workflow, AI code review, layered safety, prototype-first culture and Claude Cowork. Colored cards, like a cheat sheet or explainer.">
+<style>
+:root{--ink:#1f2430;--mute:#667085;--bg:#f7f5ef;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 28px}
+.big{background:var(--card);border-radius:18px;padding:20px 22px;border:1px solid #e8e4d8;margin-bottom:28px}
+.big b{color:#c2410c}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;font-weight:600;font-size:14px}
+.flow span.p{padding:6px 12px;border-radius:999px;color:#fff}
+.flow i{color:var(--mute);font-style:normal}
+.step{display:grid;grid-template-columns:104px 1fr;gap:0;background:var(--card);border-radius:18px;border:1px solid #e8e4d8;margin-bottom:16px;overflow:hidden}
+.tag{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:14px 6px;text-align:center}
+.tag .n{font-size:12px;opacity:.85;letter-spacing:.08em}
+.tag .w{font-size:13px;font-weight:700;letter-spacing:.04em}
+.tag svg{width:34px;height:34px;margin-bottom:6px}
+.body{padding:18px 20px}
+.body h2{margin:0 0 4px;font-size:19px}
+.problem{color:var(--mute);font-size:14px;margin:0 0 12px}
+.rule{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 9%,white);padding:10px 14px;border-radius:0 10px 10px 0;font-weight:600;margin-bottom:12px}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.chip{font-size:13px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,white);border:1px solid color-mix(in srgb,var(--c) 35%,white)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.three div{background:color-mix(in srgb,var(--c) 9%,white);border-radius:10px;padding:10px;font-size:14px;text-align:center}
+.three b{display:block;font-size:12px;color:var(--c);letter-spacing:.06em;margin-bottom:2px}
+.arrow{text-align:center;color:var(--mute);font-size:13px;margin:-4px 0 12px}
+.end{background:#1f2430;color:#fff;border-radius:18px;padding:22px;margin-top:28px;text-align:center}
+.end p{margin:6px 0}
+.video{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid #e8e4d8;border-radius:18px;padding:12px;margin-bottom:22px;text-decoration:none;color:inherit}
+.video .thumb{position:relative;flex:0 0 220px;border-radius:12px;overflow:hidden;line-height:0}
+.video img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.video .play{position:absolute;inset:0;margin:auto;width:48px;height:34px;background:#ff0033;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.video .play:after{content:"";border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.video small{display:block;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.video b{display:block;font-size:16px;margin:2px 0}
+.video span.by{color:var(--mute);font-size:14px}
+@media(max-width:560px){.video{flex-direction:column;align-items:stretch}.video .thumb{flex:none}.step{grid-template-columns:1fr}.tag{flex-direction:row;gap:10px}.tag svg{margin:0}.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0 0 14px;font-size:14px"><a href="/learning/" style="color:#667085">&larr; Learning</a></p>
+  <h1>Building Claude Code with Boris Cherny</h1>
+  <p class="sub">A simple visual summary of the video below.</p>
+
+  <a class="video" href="https://www.youtube.com/watch?v=julbw1JuAz0" target="_blank" rel="noopener">
+    <span class="thumb"><img src="https://i.ytimg.com/vi/julbw1JuAz0/hqdefault.jpg" alt="Video thumbnail: Building Claude Code with Boris Cherny" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+    <span><small>Source video · YouTube</small><b>Building Claude Code with Boris Cherny</b><span class="by">The Pragmatic Engineer · 98 min · summarized from the transcript</span></span>
+  </a>
+
+  <div class="big">
+    <b>The big idea:</b> Claude Code started as a tiny terminal chatbot. It grew because the model was
+    given tools and room to work. Now it writes most of the code at Anthropic, and the job is shifting
+    from typing code to steering agents.
+    <div class="flow">
+      <span class="p" style="background:#7c3aed">Origin</span><i>→</i>
+      <span class="p" style="background:#2563eb">Workflow</span><i>→</i>
+      <span class="p" style="background:#0d9488">Review</span><i>→</i>
+      <span class="p" style="background:#d97706">Design</span><i>→</i>
+      <span class="p" style="background:#dc2626">Culture</span><i>→</i>
+      <span class="p" style="background:#db2777">Cowork</span>
+    </div>
+  </div>
+
+  <div class="step" style="--c:#7c3aed">
+    <div class="tag" style="background:#7c3aed">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+      <div class="n">1</div><div class="w">ORIGIN</div>
+    </div>
+    <div class="body">
+      <h2>Start with a chatbot, then give it a tool</h2>
+      <p class="problem">Problem: everyone put the model in a box and called it AI.</p>
+      <div class="rule">Don’t box the model in. Give it tools and let it run programs.</div>
+      <div class="three">
+        <div><b>STEP 1</b>A terminal chatbot</div>
+        <div><b>STEP 2</b>Give it a bash tool</div>
+        <div><b>STEP 3</b>It just figures it out</div>
+      </div>
+      <ul>
+        <li>His test: “what music am I listening to?” The model wrote a small script and answered, in one shot.</li>
+        <li>Tools came first: bash, then file edit. Just Boris for 3 months, then the team grew.</li>
+        <li>Released so Anthropic could study safety in the wild, not just in evals.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="step" style="--c:#2563eb">
+    <div class="tag" style="background:#2563eb">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg>
+      <div class="n">2</div><div class="w">WORKFLOW</div>
+    </div>
+    <div class="body">
+      <h2>Run many agents, start in plan mode</h2>
+      <p class="problem">Problem: waiting on one agent wastes your time.</p>
+      <div class="rule">Get the plan right, then the model one-shots the code.</div>
+      <div class="three">
+        <div><b>1 · PLAN</b>Start each agent in plan mode</div>
+        <div><b>2 · ROTATE</b>Next tab while it works</div>
+        <div><b>3 · SHIP</b>Come back when notified</div>
+      </div>
+      <ul>
+        <li>About 5 tabs, each with its own checkout. Overflow goes to the desktop app (built-in git worktrees) or the phone app.</li>
+        <li>New to a codebase? Use the “explanatory” or “learn” output style first.</li>
+        <li>On a coding trip he did 10–20 PRs a day, all written by Claude Code with Opus 4.5. No manual edits.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="step" style="--c:#0d9488">
+    <div class="tag" style="background:#0d9488">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+      <div class="n">3</div><div class="w">REVIEW</div>
+    </div>
+    <div class="body">
+      <h2>Automate the checks, keep a human</h2>
+      <p class="problem">Problem: more code means more to review.</p>
+      <div class="rule">Claude reviews every PR first. A person always approves.</div>
+      <ul>
+        <li><b>Old habit:</b> log every review comment in a spreadsheet; at 3–4 repeats, write a lint rule.</li>
+        <li><b>Now:</b> Claude runs tests, even launches itself to check it still works.</li>
+        <li>Claude in CI reviews every PR at Anthropic and catches about 80% of bugs.</li>
+        <li>Spot something lintable? Ask Claude to write the lint rule on that PR.</li>
+        <li>Want more reliable reviews? Run several agents, then more agents to weed out false positives.</li>
+      </ul>
+      <div class="chips"><span class="chip">Personal side project: yolo to main</span><span class="chip">Real users: human in the loop</span></div>
+    </div>
+  </div>
+  <div class="step" style="--c:#d97706">
+    <div class="tag" style="background:#d97706">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>
+      <div class="n">4</div><div class="w">DESIGN</div>
+    </div>
+    <div class="body">
+      <h2>Keep it simple, layer the safety</h2>
+      <p class="problem">Problem: no single safeguard is perfect.</p>
+      <div class="rule">Swiss cheese model: stack many layers.</div>
+      <div class="three">
+        <div><b>LAYER 1</b>A more aligned model</div>
+        <div><b>LAYER 2</b>Runtime classifiers</div>
+        <div><b>LAYER 3</b>A sub-agent summarizes web pages</div>
+      </div>
+      <ul>
+        <li>That was for prompt injection. For commands: classifiers, static analysis, allow lists, and “if unsure, ask the human”.</li>
+        <li>The core is small: one query loop plus a few tools, and tools get added and deleted all the time.</li>
+        <li>Most code is thrown away. The spinner went through about 100 versions.</li>
+        <li>RAG with a local vector database lost to “agentic search”, which just means glob and grep.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="step" style="--c:#dc2626">
+    <div class="tag" style="background:#dc2626">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+      <div class="n">5</div><div class="w">CULTURE</div>
+    </div>
+    <div class="body">
+      <h2>Everyone builds; prototype, don’t write specs</h2>
+      <p class="problem">Problem: building is cheap now, but nobody knows where to aim.</p>
+      <div class="rule">Show, don’t write. Try it and see how it feels.</div>
+      <ul>
+        <li>Everyone is a “member of technical staff”, so you assume everyone does everything.</li>
+        <li>On the Claude Code team engineers, designers, data scientists and finance all code.</li>
+        <li>About 20 prototypes of the to-do list in a day and a half. Condensed file-read view: about 30 prototypes, a month of dogfooding.</li>
+        <li>Agent teams went through hundreds of versions before it felt right.</li>
+        <li>His honest take: at least half of his ideas are bad, and he can’t tell which until he tries.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="step" style="--c:#db2777">
+    <div class="tag" style="background:#db2777">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <div class="n">6</div><div class="w">COWORK</div>
+    </div>
+    <div class="body">
+      <h2>Spot latent demand, then build for it</h2>
+      <p class="problem">Problem: non-engineers were jumping through hoops to use Claude Code.</p>
+      <div class="rule">Claude Code plus guardrails for people who don’t read bash.</div>
+      <ul>
+        <li>Signals: a tomato-plant monitor, recovering wedding photos, finance and sales teams using it.</li>
+        <li>Built in about 10 days, fully with Claude Code. Electron and TypeScript, same Agent SDK underneath.</li>
+        <li>Most of the work is safety: a virtual machine, classifiers, no accidental deletes.</li>
+        <li>Works best paired with the Chrome extension, since non-technical tools live in the browser.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="end">
+    <p style="font-size:18px;font-weight:700">The model improves fast, so an idea that failed last time may work now.</p>
+    <p style="opacity:.8">His advice: keep a beginner mindset and try old ideas again. He compares this moment to the printing press: coding was always a means to build things, and now many more people can do it.</p>
+  </div>
+</div>
+</body>
+</html>
