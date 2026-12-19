@@ -3,7 +3,8 @@
   <nav aria-label="Main navigation">
     <a href="/#work">Work</a>
     <a href="/#experience">Experience</a>
-    <a href="/writing/"{% if page.layout != 'portfolio' %} aria-current="page"{% endif %}>Writing</a>
+    <a href="/writing/"{% if page.layout == 'journal' and page.nav_item != 'learning' %} aria-current="page"{% endif %}>Writing</a>
+    <a href="/learning/"{% if page.nav_item == 'learning' %} aria-current="page"{% endif %}>Learning</a>
     <a href="/#about">About</a>
     <a href="/#connect">Connect</a>
   </nav>
