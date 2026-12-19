@@ -6,191 +6,271 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building Claude Code with Boris Cherny — Visual Summary</title>
-<meta name="claude:search" content="A simple one-page visual summary of a podcast interview with Boris Cherny, creator of Claude Code: how it started, parallel agent workflow, AI code review, layered safety, prototype-first culture and Claude Cowork. Colored cards, like a cheat sheet or explainer.">
+<meta name="claude:search" content="A visual infographic of a podcast interview with Boris Cherny, creator of Claude Code: a timeline from chatbot to agent fleet, by-the-numbers tiles, the agent loop, a Swiss-cheese safety diagram, the review flow, and six expandable lessons.">
 <style>
-:root{--ink:#1f2430;--mute:#667085;--bg:#f7f5ef;--card:#fff}
+:root{--ink:#1f2430;--mute:#667085;--bg:#f7f5ef;--card:#fff;--line:#e8e4d8;
+--c1:#7c3aed;--c2:#2563eb;--c3:#0d9488;--c4:#d97706;--c5:#dc2626;--c6:#db2777}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+a{color:inherit}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 8px}
-.sub{color:var(--mute);margin:0 0 28px}
-.big{background:var(--card);border-radius:18px;padding:20px 22px;border:1px solid #e8e4d8;margin-bottom:28px}
-.big b{color:#c2410c}
-.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;font-weight:600;font-size:14px}
-.flow span.p{padding:6px 12px;border-radius:999px;color:#fff}
-.flow i{color:var(--mute);font-style:normal}
-.step{display:grid;grid-template-columns:104px 1fr;gap:0;background:var(--card);border-radius:18px;border:1px solid #e8e4d8;margin-bottom:16px;overflow:hidden}
-.tag{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:14px 6px;text-align:center}
-.tag .n{font-size:12px;opacity:.85;letter-spacing:.08em}
-.tag .w{font-size:13px;font-weight:700;letter-spacing:.04em}
-.tag svg{width:34px;height:34px;margin-bottom:6px}
-.body{padding:18px 20px}
-.body h2{margin:0 0 4px;font-size:19px}
-.problem{color:var(--mute);font-size:14px;margin:0 0 12px}
-.rule{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 9%,white);padding:10px 14px;border-radius:0 10px 10px 0;font-weight:600;margin-bottom:12px}
-ul{margin:0;padding-left:20px}
-li{margin:4px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
-.chip{font-size:13px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,white);border:1px solid color-mix(in srgb,var(--c) 35%,white)}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.three div{background:color-mix(in srgb,var(--c) 9%,white);border-radius:10px;padding:10px;font-size:14px;text-align:center}
-.three b{display:block;font-size:12px;color:var(--c);letter-spacing:.06em;margin-bottom:2px}
-.arrow{text-align:center;color:var(--mute);font-size:13px;margin:-4px 0 12px}
-.end{background:#1f2430;color:#fff;border-radius:18px;padding:22px;margin-top:28px;text-align:center}
-.end p{margin:6px 0}
-.video{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid #e8e4d8;border-radius:18px;padding:12px;margin-bottom:22px;text-decoration:none;color:inherit}
-.video .thumb{position:relative;flex:0 0 220px;border-radius:12px;overflow:hidden;line-height:0}
+h2.sec{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:40px 0 14px;display:flex;align-items:center;gap:10px}
+h2.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.sub{color:var(--mute);margin:0 0 24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.cap{color:var(--mute);font-size:14px;margin:0 0 6px}
+
+/* source card */
+.video{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:22px;text-decoration:none;color:inherit}
+.video .thumb{position:relative;flex:0 0 200px;border-radius:12px;overflow:hidden;line-height:0}
 .video img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .video .play{position:absolute;inset:0;margin:auto;width:48px;height:34px;background:#ff0033;border-radius:10px;display:flex;align-items:center;justify-content:center}
 .video .play:after{content:"";border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
 .video small{display:block;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .video b{display:block;font-size:16px;margin:2px 0}
 .video span.by{color:var(--mute);font-size:14px}
-@media(max-width:560px){.video{flex-direction:column;align-items:stretch}.video .thumb{flex:none}.step{grid-template-columns:1fr}.tag{flex-direction:row;gap:10px}.tag svg{margin:0}.three{grid-template-columns:1fr}}
+
+/* hero */
+.hero{background:#1f2430;color:#fff;border-radius:22px;padding:26px 26px 22px;margin-bottom:8px}
+.hero p{margin:0;font-size:clamp(18px,3vw,22px);line-height:1.4;font-weight:600}
+.hero p em{font-style:normal;color:#fbbf24}
+.hero small{display:block;margin-top:10px;color:#cbd2e0;font-size:14px;font-weight:400}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.tl:before{content:"";position:absolute;left:8%;right:8%;top:17px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6))}
+.tl li{position:relative;text-align:center;padding:0 6px}
+.tl .dot{width:38px;height:38px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;border:4px solid var(--bg);position:relative}
+.tl b{display:block;font-size:14px;line-height:1.25}
+.tl span{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:3px}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;border-top:5px solid var(--c)}
+.stat .n{font-size:clamp(30px,6vw,40px);font-weight:800;line-height:1;color:var(--c);letter-spacing:-.02em}
+.stat .n small{font-size:.45em;font-weight:700;margin-left:2px}
+.stat .l{font-size:14px;margin-top:8px;line-height:1.35}
+.fine{color:var(--mute);font-size:12.5px;margin:10px 2px 0}
+
+/* two-col diagrams */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two svg{width:100%;height:auto;display:block}
+.fig-t{font-weight:700;margin:0 0 2px}
+
+/* review flow */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow .p{padding:8px 14px;border-radius:999px;color:#fff;font-weight:600;font-size:14px}
+.flow i{font-style:normal;color:var(--mute)}
+.old-new{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.old-new>div{border-radius:14px;padding:14px 16px;font-size:14.5px}
+.old{background:#f3f1e8}
+.new{background:#e6f6f3;border:1px solid #b6e3db}
+.old-new b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+
+/* versus */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.vs .side{border-radius:14px;padding:14px 16px;font-size:15px}
+.vs .lose{background:#fdecec;border:1px solid #f5c2c2}
+.vs .win{background:#e6f6f3;border:1px solid #b6e3db}
+.vs .side b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.vs .mid{align-self:center;font-weight:800;color:var(--mute)}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;border-top:6px solid var(--c)}
+.lesson .top{padding:16px 18px 10px}
+.lesson .k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
+.lesson h3{margin:8px 0 6px;font-size:18px;line-height:1.25}
+.lesson .rule{margin:0;font-size:14.5px;color:var(--mute)}
+.lesson details{border-top:1px solid var(--line);background:color-mix(in srgb,var(--c) 5%,white)}
+.lesson summary{cursor:pointer;padding:10px 18px;font-size:14px;font-weight:600;color:var(--c);list-style:none}
+.lesson summary::-webkit-details-marker{display:none}
+.lesson summary:before{content:"+ ";font-weight:800}
+.lesson details[open] summary:before{content:"– "}
+.lesson summary:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+.lesson ul{margin:0;padding:0 18px 14px 36px;font-size:14.5px}
+.lesson li{margin:5px 0}
+
+.end{background:#1f2430;color:#fff;border-radius:22px;padding:26px;margin-top:40px;text-align:center}
+.end p{margin:6px 0}
+
+@media(max-width:700px){
+ .video{flex-direction:column;align-items:stretch}.video .thumb{flex:none}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .two,.lessons,.old-new{grid-template-columns:1fr}
+ .vs{grid-template-columns:1fr}.vs .mid{text-align:center}
+ .tl{grid-template-columns:1fr;gap:16px;padding-left:4px}
+ .tl:before{left:21px;right:auto;top:8px;bottom:8px;width:4px;height:auto;background:linear-gradient(180deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6))}
+ .tl li{display:grid;grid-template-columns:46px 1fr;text-align:left;align-items:center;padding:0}
+ .tl .dot{margin:0}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <p style="margin:0 0 14px;font-size:14px"><a href="/learning/" style="color:#667085">&larr; Learning</a></p>
   <h1>Building Claude Code with Boris Cherny</h1>
-  <p class="sub">A simple visual summary of the video below.</p>
+  <p class="sub">A visual summary of the video below. Tap a lesson card to open the details.</p>
 
   <a class="video" href="https://www.youtube.com/watch?v=julbw1JuAz0" target="_blank" rel="noopener">
     <span class="thumb"><img src="https://i.ytimg.com/vi/julbw1JuAz0/hqdefault.jpg" alt="Video thumbnail: Building Claude Code with Boris Cherny" loading="lazy"><span class="play" aria-hidden="true"></span></span>
     <span><small>Source video · YouTube</small><b>Building Claude Code with Boris Cherny</b><span class="by">The Pragmatic Engineer · 98 min · summarized from the transcript</span></span>
   </a>
 
-  <div class="big">
-    <b>The big idea:</b> Claude Code started as a tiny terminal chatbot. It grew because the model was
-    given tools and room to work. Now it writes most of the code at Anthropic, and the job is shifting
-    from typing code to steering agents.
+  <div class="hero">
+    <p>Claude Code began as a <em>tiny terminal chatbot</em>. It grew because the model got <em>tools and room to work</em>. The job is shifting from typing code to steering agents.</p>
+    <small>Everything below is how that played out: the path, the numbers, the loop, the safety, the habits.</small>
+  </div>
+
+  <h2 class="sec">1 · The path</h2>
+  <ol class="tl">
+    <li><div class="dot" style="background:var(--c1)">1</div><div><b>Terminal chatbot</b><span>Just Boris, about 3 months</span></div></li>
+    <li><div class="dot" style="background:var(--c2)">2</div><div><b>+ bash tool</b><span>Model writes small scripts</span></div></li>
+    <li><div class="dot" style="background:var(--c3)">3</div><div><b>+ file edit</b><span>Tools came first</span></div></li>
+    <li><div class="dot" style="background:var(--c4)">4</div><div><b>Released</b><span>To study safety in the wild</span></div></li>
+    <li><div class="dot" style="background:var(--c5)">5</div><div><b>Agent fleets</b><span>Plan mode, ~5 tabs at once</span></div></li>
+    <li><div class="dot" style="background:var(--c6)">6</div><div><b>Cowork</b><span>Built in about 10 days</span></div></li>
+  </ol>
+
+  <h2 class="sec">2 · By the numbers</h2>
+  <div class="stats">
+    <div class="stat" style="--c:var(--c1)"><div class="n">10–20</div><div class="l">PRs a day on a coding trip, all written by Claude Code (Opus 4.5)</div></div>
+    <div class="stat" style="--c:var(--c2)"><div class="n">~5</div><div class="l">parallel tabs, each with its own checkout</div></div>
+    <div class="stat" style="--c:var(--c3)"><div class="n">~80<small>%</small></div><div class="l">of bugs caught by Claude’s review of every PR at Anthropic</div></div>
+    <div class="stat" style="--c:var(--c4)"><div class="n">~100</div><div class="l">versions of the spinner, most code gets thrown away</div></div>
+    <div class="stat" style="--c:var(--c5)"><div class="n">~20</div><div class="l">to-do list prototypes in a day and a half</div></div>
+    <div class="stat" style="--c:var(--c6)"><div class="n">~10<small> days</small></div><div class="l">to build Cowork, fully with Claude Code</div></div>
+  </div>
+  <p class="fine">Figures are as stated in the interview, rounded; not independently checked.</p>
+
+  <h2 class="sec">3 · How it works, and how it stays safe</h2>
+  <div class="two">
+    <div class="panel">
+      <p class="fig-t">The core is small</p>
+      <p class="cap">One query loop plus a few tools. Tools get added and deleted all the time.</p>
+      <svg viewBox="0 0 360 230" role="img" aria-label="Diagram: You give a task to the Model. The Model calls tools such as bash, edit, glob and grep, and the results come back to the Model in a loop.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#667085"/></marker></defs>
+        <rect x="8" y="88" width="76" height="54" rx="12" fill="#f3f1e8" stroke="#d9d4c3"/>
+        <text x="46" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2430">You</text>
+        <rect x="140" y="78" width="88" height="74" rx="14" fill="#7c3aed"/>
+        <text x="184" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Model</text>
+        <text x="184" y="132" text-anchor="middle" font-size="12" fill="#e9defc">thinks, acts</text>
+        <rect x="262" y="40" width="92" height="150" rx="14" fill="#e6f6f3" stroke="#b6e3db"/>
+        <text x="308" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0d9488">TOOLS</text>
+        <text x="308" y="96" text-anchor="middle" font-size="14" fill="#1f2430">bash</text>
+        <text x="308" y="120" text-anchor="middle" font-size="14" fill="#1f2430">edit</text>
+        <text x="308" y="144" text-anchor="middle" font-size="14" fill="#1f2430">glob</text>
+        <text x="308" y="168" text-anchor="middle" font-size="14" fill="#1f2430">grep</text>
+        <path d="M86 115H136" stroke="#667085" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+        <path d="M230 100C240 88 248 88 258 90" stroke="#667085" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+        <path d="M262 142C250 150 240 150 232 138" stroke="#667085" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+        <text x="246" y="78" text-anchor="middle" font-size="11" fill="#667085">call</text>
+        <text x="246" y="166" text-anchor="middle" font-size="11" fill="#667085">result</text>
+        <text x="184" y="214" text-anchor="middle" font-size="12" fill="#667085">…and around again</text>
+      </svg>
+    </div>
+    <div class="panel">
+      <p class="fig-t">Swiss cheese safety</p>
+      <p class="cap">No single safeguard is perfect, so stack layers. Holes rarely line up.</p>
+      <svg viewBox="0 0 360 230" role="img" aria-label="Diagram: an attack arrow passes through holes in the first slices but is stopped by a solid part of a later slice. Layers named: aligned model, runtime classifiers, static analysis and allow lists, ask the human.">
+        <g>
+          <path d="M40 40L90 24V176L40 192Z" fill="#fbbf24" stroke="#d97706"/>
+          <path d="M120 40L170 24V176L120 192Z" fill="#fbbf24" stroke="#d97706"/>
+          <path d="M200 40L250 24V176L200 192Z" fill="#fbbf24" stroke="#d97706"/>
+          <path d="M280 40L330 24V176L280 192Z" fill="#fbbf24" stroke="#d97706"/>
+          <!-- holes -->
+          <ellipse cx="65" cy="100" rx="9" ry="14" fill="#f7f5ef" stroke="#d97706"/><ellipse cx="62" cy="150" rx="6" ry="9" fill="#f7f5ef" stroke="#d97706"/>
+          <ellipse cx="145" cy="100" rx="9" ry="14" fill="#f7f5ef" stroke="#d97706"/><ellipse cx="146" cy="60" rx="6" ry="9" fill="#f7f5ef" stroke="#d97706"/>
+          <ellipse cx="225" cy="100" rx="9" ry="14" fill="#f7f5ef" stroke="#d97706"/><ellipse cx="228" cy="152" rx="6" ry="9" fill="#f7f5ef" stroke="#d97706"/>
+          <ellipse cx="305" cy="56" rx="8" ry="12" fill="#f7f5ef" stroke="#d97706"/><ellipse cx="302" cy="150" rx="7" ry="11" fill="#f7f5ef" stroke="#d97706"/>
+        </g>
+        <path d="M6 100H268" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <circle cx="272" cy="100" r="10" fill="#dc2626"/>
+        <path d="M268 95l8 10M276 95l-8 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="8" y="88" font-size="11" fill="#dc2626" font-weight="700">attack</text>
+        <text x="65" y="212" text-anchor="middle" font-size="11" fill="#1f2430">Aligned</text><text x="65" y="225" text-anchor="middle" font-size="11" fill="#1f2430">model</text>
+        <text x="145" y="212" text-anchor="middle" font-size="11" fill="#1f2430">Runtime</text><text x="145" y="225" text-anchor="middle" font-size="11" fill="#1f2430">classifiers</text>
+        <text x="225" y="212" text-anchor="middle" font-size="11" fill="#1f2430">Static analysis</text><text x="225" y="225" text-anchor="middle" font-size="11" fill="#1f2430">+ allow lists</text>
+        <text x="305" y="212" text-anchor="middle" font-size="11" fill="#1f2430">Ask the</text><text x="305" y="225" text-anchor="middle" font-size="11" fill="#1f2430">human</text>
+      </svg>
+    </div>
+  </div>
+  <p class="fine">Layers as he described them across prompt injection (a more aligned model, runtime classifiers, a sub-agent that summarizes web pages) and commands (classifiers, static analysis, allow lists, ask the human if unsure). The drawing is an illustration, not his diagram.</p>
+
+  <h2 class="sec">4 · Reviewing all that code</h2>
+  <div class="panel">
     <div class="flow">
-      <span class="p" style="background:#7c3aed">Origin</span><i>→</i>
-      <span class="p" style="background:#2563eb">Workflow</span><i>→</i>
-      <span class="p" style="background:#0d9488">Review</span><i>→</i>
-      <span class="p" style="background:#d97706">Design</span><i>→</i>
-      <span class="p" style="background:#dc2626">Culture</span><i>→</i>
-      <span class="p" style="background:#db2777">Cowork</span>
+      <span class="p" style="background:var(--c2)">PR opened</span><i>→</i>
+      <span class="p" style="background:var(--c3)">Claude reviews it first</span><i>→</i>
+      <span class="p" style="background:var(--c1)">A person approves</span>
+    </div>
+    <div class="old-new">
+      <div class="old"><b>Old habit</b>Log every review comment in a spreadsheet. At 3–4 repeats, write a lint rule.</div>
+      <div class="new"><b>Now</b>Spot something lintable on a PR? Ask Claude to write the lint rule right there.</div>
     </div>
   </div>
 
-  <div class="step" style="--c:#7c3aed">
-    <div class="tag" style="background:#7c3aed">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
-      <div class="n">1</div><div class="w">ORIGIN</div>
-    </div>
-    <div class="body">
-      <h2>Start with a chatbot, then give it a tool</h2>
-      <p class="problem">Problem: everyone put the model in a box and called it AI.</p>
-      <div class="rule">Don’t box the model in. Give it tools and let it run programs.</div>
-      <div class="three">
-        <div><b>STEP 1</b>A terminal chatbot</div>
-        <div><b>STEP 2</b>Give it a bash tool</div>
-        <div><b>STEP 3</b>It just figures it out</div>
-      </div>
-      <ul>
+  <h2 class="sec">5 · A design bet that paid off</h2>
+  <div class="vs">
+    <div class="side lose"><b>Tried and lost</b>RAG with a local vector database</div>
+    <div class="mid">vs</div>
+    <div class="side win"><b>Won</b>“Agentic search”, which just means glob and grep</div>
+  </div>
+
+  <h2 class="sec">6 · Six lessons</h2>
+  <div class="lessons">
+    <section class="lesson" style="--c:var(--c1)">
+      <div class="top"><span class="k">ORIGIN</span><h3>Give the model a tool, not a box</h3><p class="rule">Don’t box the model in. Let it run programs.</p></div>
+      <details><summary>Details</summary><ul>
         <li>His test: “what music am I listening to?” The model wrote a small script and answered, in one shot.</li>
-        <li>Tools came first: bash, then file edit. Just Boris for 3 months, then the team grew.</li>
+        <li>Tools came first: bash, then file edit.</li>
         <li>Released so Anthropic could study safety in the wild, not just in evals.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="step" style="--c:#2563eb">
-    <div class="tag" style="background:#2563eb">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg>
-      <div class="n">2</div><div class="w">WORKFLOW</div>
-    </div>
-    <div class="body">
-      <h2>Run many agents, start in plan mode</h2>
-      <p class="problem">Problem: waiting on one agent wastes your time.</p>
-      <div class="rule">Get the plan right, then the model one-shots the code.</div>
-      <div class="three">
-        <div><b>1 · PLAN</b>Start each agent in plan mode</div>
-        <div><b>2 · ROTATE</b>Next tab while it works</div>
-        <div><b>3 · SHIP</b>Come back when notified</div>
-      </div>
-      <ul>
-        <li>About 5 tabs, each with its own checkout. Overflow goes to the desktop app (built-in git worktrees) or the phone app.</li>
+      </ul></details>
+    </section>
+    <section class="lesson" style="--c:var(--c2)">
+      <div class="top"><span class="k">WORKFLOW</span><h3>Run many agents, start in plan mode</h3><p class="rule">Get the plan right, then the model one-shots the code.</p></div>
+      <details><summary>Details</summary><ul>
+        <li>About 5 tabs. Overflow goes to the desktop app (built-in git worktrees) or the phone app.</li>
         <li>New to a codebase? Use the “explanatory” or “learn” output style first.</li>
-        <li>On a coding trip he did 10–20 PRs a day, all written by Claude Code with Opus 4.5. No manual edits.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="step" style="--c:#0d9488">
-    <div class="tag" style="background:#0d9488">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-      <div class="n">3</div><div class="w">REVIEW</div>
-    </div>
-    <div class="body">
-      <h2>Automate the checks, keep a human</h2>
-      <p class="problem">Problem: more code means more to review.</p>
-      <div class="rule">Claude reviews every PR first. A person always approves.</div>
-      <ul>
-        <li><b>Old habit:</b> log every review comment in a spreadsheet; at 3–4 repeats, write a lint rule.</li>
-        <li><b>Now:</b> Claude runs tests, even launches itself to check it still works.</li>
-        <li>Claude in CI reviews every PR at Anthropic and catches about 80% of bugs.</li>
-        <li>Spot something lintable? Ask Claude to write the lint rule on that PR.</li>
-        <li>Want more reliable reviews? Run several agents, then more agents to weed out false positives.</li>
-      </ul>
-      <div class="chips"><span class="chip">Personal side project: yolo to main</span><span class="chip">Real users: human in the loop</span></div>
-    </div>
-  </div>
-  <div class="step" style="--c:#d97706">
-    <div class="tag" style="background:#d97706">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>
-      <div class="n">4</div><div class="w">DESIGN</div>
-    </div>
-    <div class="body">
-      <h2>Keep it simple, layer the safety</h2>
-      <p class="problem">Problem: no single safeguard is perfect.</p>
-      <div class="rule">Swiss cheese model: stack many layers.</div>
-      <div class="three">
-        <div><b>LAYER 1</b>A more aligned model</div>
-        <div><b>LAYER 2</b>Runtime classifiers</div>
-        <div><b>LAYER 3</b>A sub-agent summarizes web pages</div>
-      </div>
-      <ul>
-        <li>That was for prompt injection. For commands: classifiers, static analysis, allow lists, and “if unsure, ask the human”.</li>
-        <li>The core is small: one query loop plus a few tools, and tools get added and deleted all the time.</li>
-        <li>Most code is thrown away. The spinner went through about 100 versions.</li>
-        <li>RAG with a local vector database lost to “agentic search”, which just means glob and grep.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="step" style="--c:#dc2626">
-    <div class="tag" style="background:#dc2626">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
-      <div class="n">5</div><div class="w">CULTURE</div>
-    </div>
-    <div class="body">
-      <h2>Everyone builds; prototype, don’t write specs</h2>
-      <p class="problem">Problem: building is cheap now, but nobody knows where to aim.</p>
-      <div class="rule">Show, don’t write. Try it and see how it feels.</div>
-      <ul>
+        <li>On a coding trip: 10–20 PRs a day, no manual edits.</li>
+      </ul></details>
+    </section>
+    <section class="lesson" style="--c:var(--c3)">
+      <div class="top"><span class="k">REVIEW</span><h3>Automate the checks, keep a human</h3><p class="rule">Claude reviews every PR first. A person always approves.</p></div>
+      <details><summary>Details</summary><ul>
+        <li>Claude runs tests, even launches itself to check it still works.</li>
+        <li>For more reliable reviews: run several agents, then more agents to weed out false positives.</li>
+        <li>Personal side project: yolo to main. Real users: human in the loop.</li>
+      </ul></details>
+    </section>
+    <section class="lesson" style="--c:var(--c4)">
+      <div class="top"><span class="k">DESIGN</span><h3>Keep it simple, throw code away</h3><p class="rule">A small core, and most code gets rewritten.</p></div>
+      <details><summary>Details</summary><ul>
+        <li>The core is one query loop plus a few tools, and tools are added and deleted all the time.</li>
+        <li>The spinner went through about 100 versions.</li>
+        <li>Safety is layered, never a single gate (see the cheese above).</li>
+      </ul></details>
+    </section>
+    <section class="lesson" style="--c:var(--c5)">
+      <div class="top"><span class="k">CULTURE</span><h3>Everyone builds; prototype, don’t spec</h3><p class="rule">Show, don’t write. Try it and see how it feels.</p></div>
+      <details><summary>Details</summary><ul>
         <li>Everyone is a “member of technical staff”, so you assume everyone does everything.</li>
         <li>On the Claude Code team engineers, designers, data scientists and finance all code.</li>
-        <li>About 20 prototypes of the to-do list in a day and a half. Condensed file-read view: about 30 prototypes, a month of dogfooding.</li>
-        <li>Agent teams went through hundreds of versions before it felt right.</li>
+        <li>About 20 prototypes of the to-do list in a day and a half. Condensed file-read view: about 30 prototypes, a month of dogfooding. Agent teams: hundreds of versions.</li>
         <li>His honest take: at least half of his ideas are bad, and he can’t tell which until he tries.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="step" style="--c:#db2777">
-    <div class="tag" style="background:#db2777">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-      <div class="n">6</div><div class="w">COWORK</div>
-    </div>
-    <div class="body">
-      <h2>Spot latent demand, then build for it</h2>
-      <p class="problem">Problem: non-engineers were jumping through hoops to use Claude Code.</p>
-      <div class="rule">Claude Code plus guardrails for people who don’t read bash.</div>
-      <ul>
+      </ul></details>
+    </section>
+    <section class="lesson" style="--c:var(--c6)">
+      <div class="top"><span class="k">COWORK</span><h3>Spot latent demand, then build for it</h3><p class="rule">Claude Code plus guardrails for people who don’t read bash.</p></div>
+      <details><summary>Details</summary><ul>
         <li>Signals: a tomato-plant monitor, recovering wedding photos, finance and sales teams using it.</li>
-        <li>Built in about 10 days, fully with Claude Code. Electron and TypeScript, same Agent SDK underneath.</li>
+        <li>Built in about 10 days with Claude Code. Electron and TypeScript, same Agent SDK underneath.</li>
         <li>Most of the work is safety: a virtual machine, classifiers, no accidental deletes.</li>
         <li>Works best paired with the Chrome extension, since non-technical tools live in the browser.</li>
-      </ul>
-    </div>
+      </ul></details>
+    </section>
   </div>
 
   <div class="end">
