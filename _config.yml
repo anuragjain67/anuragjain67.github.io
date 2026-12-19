@@ -8,6 +8,10 @@ collections:
   uploads:
     title: Uploads
     output: true
+  learnings:
+    title: Learning from the web
+    output: true
+    permalink: /learn/:name/
 baseurl: "/"
 url: https://anuragjain.me
 # Set the public G-... ID from a GA4 web stream. Loaded only in production builds.

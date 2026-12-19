@@ -1,0 +1,28 @@
+---
+title: 'Learning from the web — Anurag Jain'
+description: Simple visual summaries of videos, talks and articles I learn from around the web.
+layout: journal
+section: learn
+---
+{% assign items = site.learnings | sort: 'date' | reverse %}
+<section class="journal-hero journal-hero-small">
+  <p class="eyebrow"><span class="label-rule" aria-hidden="true"></span> Learning from the web</p>
+  <h1>Things I learned,<br>made simple.</h1>
+  <span class="ink-rule" aria-hidden="true"></span>
+  <p>Videos, talks and articles I come across, each boiled down to a short visual summary.</p>
+</section>
+<section class="writing-archive" aria-labelledby="learn-title">
+  <div class="archive-heading"><h2 id="learn-title">Latest learnings</h2></div>
+  <div class="journal-entries">
+  {% for item in items %}
+    <article class="journal-entry">
+      <div class="entry-meta"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%d %b %Y" }}</time>{% if item.source_platform %}<span>{{ item.source_platform | escape }}</span>{% endif %}</div>
+      <div class="entry-copy"><h3><a href="{{ item.url }}">{{ item.title | escape }}</a></h3><p>{{ item.summary | escape }}</p>
+        <ul class="entry-tags">{% for tag in item.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul></div>
+      <a class="entry-arrow" href="{{ item.url }}" aria-label="Read {{ item.title | escape }}"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
+    </article>
+  {% else %}
+    <div class="writing-empty"><h3>Nothing here yet.</h3><p>The first learning is on its way.</p></div>
+  {% endfor %}
+  </div>
+</section>
