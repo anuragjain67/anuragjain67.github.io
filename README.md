@@ -85,3 +85,9 @@ This code is released under the MIT License. See LICENSE.txt.
 # Thankyou:
 [Yevgeniy](https://github.com/brikis98/yevgeniy-brikman-homepage) for this awesome Jekyll Theme.
 
+
+Run the writing importer checks with Python 3:
+
+```sh
+python3 -m unittest tests/test_import_writing.py
+```
